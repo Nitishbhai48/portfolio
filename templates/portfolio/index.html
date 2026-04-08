@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Portfolio - {{ name }}{% endblock %}
+
+{% block content %}
+<section id="hero">
+    <div class="container">
+        <h1>Hello, I'm {{ name }}</h1>
+        <p>{{ bio }}</p>
+    </div>
+</section>
+
+<section id="projects" class="container">
+    <h2>My Projects</h2>
+    {% if projects %}
+        <div class="grid">
+            {% for project in projects %}
+            <div class="card">
+                {% if project.image %}
+                    <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                {% else %}
+                    <div style="height: 200px; background: #e0e0e0; display: flex; align-items: center; justify-content: center; color: #999;">
+                        No Image
+                    </div>
+                {% endif %}
+                <div class="card-content">
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.description|truncatewords:20 }}</p>
+                    <small style="color: #999;">Tech: {{ project.technology }}</small>
+                    <br><br>
+                    {% if project.github_url %}
+                        <a href="{{ project.github_url }}" target="_blank">Source Code</a>
+                    {% endif %}
+                    {% if project.live_demo %}
+                        <a href="{{ project.live_demo }}" target="_blank">Live Demo</a>
+                    {% endif %}
+                    <a href="{% url 'projects:project_detail' project.id %}">View Details</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p style="text-align: center; color: #999; margin-top: 2rem;">No projects yet. Add some in the admin panel!</p>
+    {% endif %}
+</section>
+
+<section id="skills" class="container">
+    <h2>My Skills</h2>
+    {% if skills_by_category %}
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; margin-top: 2rem;">
+            {% for category, category_skills in skills_by_category.items %}
+            <div>
+                <h3 style="color: #667eea; margin-bottom: 1.5rem;">{{ category }}</h3>
+                {% for skill in category_skills %}
+                <div class="skill-bar">
+                    <div class="skill-name">
+                        <span>{{ skill.name }}</span>
+                        <span>{{ skill.percentage }}%</span>
+                    </div>
+                    <div class="progress">
+                        <div class="progress-bar" style="width: {{ skill.percentage }}%;"></div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p style="text-align: center; color: #999; margin-top: 2rem;">No skills added yet. Add some in the admin panel!</p>
+    {% endif %}
+</section>
+{% endblock %}

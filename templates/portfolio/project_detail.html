@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ project.title }} - Portfolio{% endblock %}
+
+{% block content %}
+<section class="container">
+    <a href="{% url 'projects:portfolio_index' %}" style="color: #667eea; text-decoration: none;">&larr; Back to Portfolio</a>
+    
+    <div style="margin-top: 2rem;">
+        {% if project.image %}
+            <img src="{{ project.image.url }}" alt="{{ project.title }}" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        {% endif %}
+        
+        <h1 style="margin-top: 2rem;">{{ project.title }}</h1>
+        
+        <div style="background: #f5f5f5; padding: 1.5rem; border-radius: 8px; margin: 2rem 0;">
+            <h3>Project Details</h3>
+            <p><strong>Description:</strong></p>
+            <p>{{ project.description }}</p>
+            
+            <p style="margin-top: 1rem;"><strong>Technologies:</strong> {{ project.technology }}</p>
+            
+            <p style="margin-top: 1rem; color: #999; font-size: 0.9rem;">
+                <strong>Created:</strong> {{ project.created_at|date:"F d, Y" }}
+            </p>
+        </div>
+        
+        <div style="margin: 2rem 0;">
+            {% if project.github_url %}
+                <a href="{{ project.github_url }}" target="_blank" class="card" style="display: inline-block; padding: 1rem 2rem; background: #667eea; color: white; text-decoration: none; border-radius: 4px; margin-right: 1rem;">
+                    💻 View Source Code
+                </a>
+            {% endif %}
+            {% if project.live_demo %}
+                <a href="{{ project.live_demo }}" target="_blank" class="card" style="display: inline-block; padding: 1rem 2rem; background: #764ba2; color: white; text-decoration: none; border-radius: 4px;">
+                    🚀 Live Demo
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}
